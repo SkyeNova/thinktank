@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think Tank Runshaw - Real Debates. Real Change.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --strong-green: #00843D;
+  --fair-green: #93AF87;
+  --dark-bg: #0D2110;
+  --white: #FFFFFF;
+  --off-white: #F2F5F0;
+  --muted: rgba(255,255,255,0.55);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--dark-bg) url('images/thinkbg.png') center center / cover fixed no-repeat;
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wip-banner {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(13,33,16,0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0,132,61,0.35);
+  padding: 10px 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.wip-banner span { color: var(--strong-green); }
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 99;
+  padding: 0 1.25rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,33,16,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,132,61,0.25);
+}
+
+.nav-wordmark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  letter-spacing: 0.08em;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.hero {
+  min-height: 100svh;
+  padding: 80px 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: min(480px, 110vw);
+  height: min(480px, 110vw);
+  border-radius: 50%;
+  border: 1px solid rgba(0,132,61,0.18);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 40px; right: 40px;
+  width: min(300px, 70vw);
+  height: min(300px, 70vw);
+  border-radius: 50%;
+  border: 1px solid rgba(0,132,61,0.1);
+  pointer-events: none;
+}
+
+.hero-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--strong-green);
+  margin-bottom: 0.75rem;
+  animation: up 0.7s 0.1s both;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+.hero-label::before, .hero-label::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--strong-green);
+  opacity: 0.5;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 18vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  animation: up 0.7s 0.2s both;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+}
+
+.hero h1 .accent {
+  color: var(--strong-green);
+  display: block;
+}
+
+.hero-tagline {
+  margin-top: 1.25rem;
+  font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  max-width: 380px;
+  line-height: 1.55;
+  animation: up 0.7s 0.35s both;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+}
+
+.hero-candidate {
+  margin-top: 0.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fair-green);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: up 0.7s 0.4s both;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+
+.coming-badge {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0,132,61,0.15);
+  border: 1px solid rgba(0,132,61,0.35);
+  border-radius: 100px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--off-white);
+  animation: up 0.7s 0.5s both;
+}
+
+.dot {
+  width: 7px; height: 7px;
+  background: var(--strong-green);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: blink 2s infinite;
+}
+
+.socials {
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  animation: up 0.7s 0.6s both;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 8px 14px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.social-btn:hover {
+  border-color: var(--strong-green);
+  color: var(--white);
+  background: rgba(0,132,61,0.1);
+}
+.social-btn i { font-size: 13px; }
+
+@keyframes blink {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+
+.section-divider {
+  height: 1px;
+  background: rgba(0,132,61,0.2);
+  margin: 0 1.25rem;
+}
+
+.peek {
+  padding: 3rem 1.25rem;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--strong-green);
+  margin-bottom: 1.25rem;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+.policies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.policy {
+  background: rgba(0,132,61,0.07);
+  border: 1px solid rgba(0,132,61,0.2);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.policy.wide { grid-column: 1 / -1; }
+
+.policy-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--strong-green);
+  margin-bottom: 5px;
+}
+
+.policy h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 5px;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+.policy p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.policy-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--strong-green);
+  border: 1px solid rgba(0,132,61,0.3);
+  padding: 3px 8px;
+  border-radius: 100px;
+}
+
+footer {
+  padding: 2rem 1.25rem 5rem;
+  border-top: 1px solid rgba(0,132,61,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.footer-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+}
+
+.footer-meta {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.footer-meta strong { color: var(--strong-green); }
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 640px) {
+  .hero { padding: 80px 2.5rem 4rem; justify-content: center; }
+  .peek { padding: 4rem 2.5rem; }
+  .section-divider { margin: 0 2.5rem; }
+  footer { padding: 2.5rem; }
+  .policies { grid-template-columns: repeat(3, 1fr); }
+  .policy.wide { grid-column: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wordmark">Think Tank Runshaw</div>
+</nav>
+
+<section class="hero">
+  <p class="hero-label">Skye Bethell for Chair</p>
+  <h1>Real debates.<span class="accent">Real change.</span></h1>
+  <p class="hero-tagline">Think Tank is the best club at Runshaw. So let's actually make it work.</p>
+  <p class="hero-candidate">Skye Bethell &nbsp;·&nbsp; Candidate for Chair &nbsp;·&nbsp; Runshaw College</p>
+  <div class="coming-badge">
+    <div class="dot"></div>
+    Full platform launching soon
+  </div>
+  <div class="socials">
+    <a class="social-btn" href="https://instagram.com/SkyeBethell" target="_blank">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+    <a class="social-btn" href="https://tiktok.com/@SkyeBethell" target="_blank">
+      <i class="fab fa-tiktok"></i> TikTok
+    </a>
+    <a class="social-btn" href="https://twitter.com/SkyeBethell" target="_blank">
+      <i class="fab fa-twitter"></i> Twitter
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="peek">
+  <p class="section-eyebrow">A sneak peek at the platform</p>
+  <div class="policies">
+    <div class="policy">
+      <div class="policy-num">01</div>
+      <h3>The Member Portal</h3>
+      <p>Sign up with your college ID. Reserve your seat. Submit your question before Friday.</p>
+      <span class="policy-tag">Live before election day</span>
+    </div>
+    <div class="policy">
+      <div class="policy-num">02</div>
+      <h3>A written constitution</h3>
+      <p>No more conventions nobody agreed to. Real rules. Real structure.</p>
+      <span class="policy-tag">Coming soon</span>
+    </div>
+    <div class="policy">
+      <div class="policy-num">03</div>
+      <h3>Secure voting</h3>
+      <p>Members only. No outside interference. Every result archived.</p>
+      <span class="policy-tag">Coming soon</span>
+    </div>
+    <div class="policy">
+      <div class="policy-num">04</div>
+      <h3>Term limits</h3>
+      <p>Elections every term. Real democracy - including the right to vote me out.</p>
+      <span class="policy-tag">Coming soon</span>
+    </div>
+    <div class="policy wide">
+      <div class="policy-num">05</div>
+      <h3>Debates that actually work</h3>
+      <p>Structure that stops arguments turning into chaos. If you want to be heard, you will be heard.</p>
+      <span class="policy-tag">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Skye Bethell for Think Tank Chair</div>
+  <p class="footer-meta"><strong>@SkyeBethell</strong> &nbsp;·&nbsp; thinktankrunshaw.com &nbsp;·&nbsp; Real debates. Real change.</p>
+</footer>
+
+
+<div class="wip-banner">
+  <div class="dot"></div>
+  <span>Work in progress</span> More policies &amp; features coming soon. Check back shortly.
+</div>
+
+</body>
+</html>
